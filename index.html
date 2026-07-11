@@ -3,87 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ข้อสอบปฏิบัติ · Next.js Café Landing Page</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>ข้อสอบปฏิบัติ · Café Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:#fafafa; --bg-2:#fff; --ink:#1a1a2e; --ink-soft:#4a4a6a;
-    --accent:#06b6d4; --accent-soft:#cffafe; --accent-2:#8b5cf6;
-    --border:#e5e7eb; --success:#10b981; --warning:#f59e0b; --danger:#ef4444;
-  }
+  :root{--bg:#fafafa;--bg-2:#fff;--ink:#1a1a2e;--ink-soft:#4a4a6a;--accent:#06b6d4;--accent-soft:#cffafe;--accent-2:#8b5cf6;--border:#e5e7eb;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;}
   [data-theme="dark"]{--bg:#0f0f1a;--bg-2:#1a1a2e;--ink:#f4f4f5;--ink-soft:#a1a1aa;--border:#2a2a3a;--accent-soft:#164e5a;}
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);line-height:1.65;position:relative;}
-  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(6,182,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
-  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+  body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);line-height:1.65;position:relative;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(6,182,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+  .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 
   header{text-align:center;margin-bottom:2rem;}
-  .eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:.4rem 1rem;border-radius:999px;letter-spacing:.1em;margin-bottom:1rem;}
-  h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:.6rem;}
+  .eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:.4rem 1rem;border-radius:999px;letter-spacing:.1em;margin-bottom:1rem;}
+  h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:.5rem;}
   h1 .g{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-  .lead{font-size:1.05rem;color:var(--ink-soft);max-width:640px;margin:0 auto;}
+  .lead{color:var(--ink-soft);font-size:1rem;}
+  .meta-bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem;}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:.72rem;background:var(--bg-2);border:1px solid var(--border);padding:.35rem .7rem;border-radius:999px;color:var(--ink-soft);}
+  .chip strong{color:var(--accent);}
 
-  .meta-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.2rem;}
-  .meta-chip{font-family:'JetBrains Mono',monospace;font-size:.75rem;background:var(--bg-2);border:1px solid var(--border);padding:.4rem .8rem;border-radius:999px;color:var(--ink-soft);}
-  .meta-chip strong{color:var(--accent);}
+  /* Round card */
+  .round{background:var(--bg-2);border:1px solid var(--border);border-radius:16px;margin-bottom:1.2rem;overflow:hidden;box-shadow:0 8px 24px rgba(6,182,212,.05);transition:.25s;}
+  .round.open{border-color:var(--accent);box-shadow:0 12px 34px rgba(6,182,212,.15);}
+  .round-head{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.3rem;}
+  .rnum{font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;color:#fff;background:var(--ink-soft);min-width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;transition:.25s;}
+  .round.open .rnum{background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+  .rtitle{flex:1;}
+  .rtitle h2{font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;}
+  .rtitle .rtime{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-soft);}
+  .rstate{font-size:1.3rem;}
 
-  section{margin-bottom:2rem;scroll-margin-top:2rem;}
-  .sec-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--border);}
-  .sec-num{font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));min-width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;}
-  .sec-head h2{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:-.02em;}
+  .lockbox{padding:0 1.3rem 1.3rem;}
+  .lockmsg{background:var(--accent-soft);border-radius:10px;padding:.9rem 1rem;font-size:.9rem;color:var(--ink-soft);margin-bottom:.8rem;}
+  .keyrow{display:flex;gap:.5rem;}
+  .keyrow input{flex:1;font-family:'JetBrains Mono',monospace;padding:.7rem .9rem;border:2px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);font-size:.95rem;}
+  .keyrow input:focus{outline:none;border-color:var(--accent);}
+  .keyrow button{padding:.7rem 1.3rem;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-family:'Sarabun',sans-serif;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;}
+  .keyrow button:hover{transform:scale(1.04);}
+  .keyrow button:disabled{opacity:.5;cursor:wait;}
+  .err{color:var(--danger);font-size:.85rem;margin-top:.5rem;display:none;}
+  .err.show{display:block;}
 
-  .panel{background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:1.3rem;margin-bottom:.9rem;box-shadow:0 8px 24px rgba(6,182,212,.05);}
+  .content{padding:0 1.3rem 1.4rem;display:none;animation:fade .4s ease;}
+  .content.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+  .content h3{font-family:'Inter',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:.2rem;color:var(--accent);}
+  .content .hint{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--ink-soft);margin-bottom:.9rem;}
+  .content .task{background:var(--bg);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;}
+  .content .task p{margin-bottom:.5rem;}
+  .content ul{margin:.3rem 0 .7rem 1.3rem;}
+  .content li{margin-bottom:.35rem;font-size:.95rem;}
+  .content code{font-family:'JetBrains Mono',monospace;background:var(--accent-soft);color:var(--accent);padding:.1rem .4rem;border-radius:4px;font-size:.87em;}
+  .content pre{background:#1e1e2e;color:#a6e3a1;padding:.9rem 1.1rem;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:.78rem;overflow-x:auto;margin:.5rem 0;line-height:1.5;}
+  .content .warn{background:#fff7ed;border-left:4px solid var(--warning);border-radius:8px;padding:.7rem .9rem;font-size:.9rem;margin-top:.6rem;}
+  [data-theme="dark"] .content .warn{background:rgba(245,158,11,.12);}
+
+  .panel{background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:1.2rem;margin-bottom:1rem;}
   .panel.accent{border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--bg-2));}
   .panel.warning{border-left:4px solid var(--warning);background:linear-gradient(135deg,#fff7ed,var(--bg-2));}
-  .panel.danger{border-left:4px solid var(--danger);background:linear-gradient(135deg,#fef2f2,var(--bg-2));}
-  .panel.success{border-left:4px solid var(--success);background:linear-gradient(135deg,#ecfdf5,var(--bg-2));}
   [data-theme="dark"] .panel.warning{background:linear-gradient(135deg,rgba(245,158,11,.1),var(--bg-2));}
-  [data-theme="dark"] .panel.danger{background:linear-gradient(135deg,rgba(239,68,68,.1),var(--bg-2));}
-  [data-theme="dark"] .panel.success{background:linear-gradient(135deg,rgba(16,185,129,.1),var(--bg-2));}
-
   .label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;font-weight:700;}
-  ul,ol{margin-left:1.3rem;} li{margin-bottom:.4rem;}
-  strong{color:var(--accent);font-weight:700;}
-  em{color:var(--accent-2);font-style:normal;font-weight:600;}
-  code{font-family:'JetBrains Mono',monospace;background:var(--accent-soft);color:var(--accent);padding:.12rem .4rem;border-radius:4px;font-size:.88em;}
-
-  pre{background:#1e1e2e;color:#cdd6f4;padding:1.1rem 1.3rem;border-radius:11px;font-family:'JetBrains Mono',monospace;font-size:.83rem;line-height:1.55;overflow-x:auto;margin:.6rem 0;position:relative;}
-  pre::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:11px 11px 0 0;}
-  pre .c{color:#6c7086;} pre .k{color:#f38ba8;} pre .s{color:#a6e3a1;} pre .n{color:#fab387;}
-
-  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0;}
-  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--border);}
-  th{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;}
-  td.sc{font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;white-space:nowrap;}
-  tfoot td{font-weight:800;border-top:2px solid var(--border);border-bottom:none;}
-
-  .timeline{list-style:none;margin-left:0;}
-  .timeline li{display:flex;gap:1rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px dashed var(--border);}
-  .timeline li:last-child{border-bottom:none;}
-  .tm{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);min-width:110px;flex-shrink:0;font-size:.88rem;}
-
-  .req{list-style:none;margin-left:0;}
-  .req li{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.5rem;}
-  .req li::before{content:'☐';color:var(--accent);font-size:1.15rem;flex-shrink:0;line-height:1.3;}
-
-  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-  .col{border-radius:12px;padding:1.1rem;}
-  .col.do{background:#ecfdf5;border:1px solid #a7f3d0;}
-  .col.dont{background:#fef2f2;border:1px solid #fecaca;}
-  [data-theme="dark"] .col.do{background:rgba(16,185,129,.1);}
-  [data-theme="dark"] .col.dont{background:rgba(239,68,68,.1);}
-  .col h4{font-family:'Inter',sans-serif;font-weight:700;margin-bottom:.5rem;}
-  .col.do h4{color:var(--success);} .col.dont h4{color:var(--danger);}
-  .col ul{list-style:none;margin-left:0;}
-  .col li{display:flex;gap:.5rem;font-size:.9rem;margin-bottom:.35rem;}
-  .col.do li::before{content:'✓';color:var(--success);font-weight:700;}
-  .col.dont li::before{content:'✗';color:var(--danger);font-weight:700;}
-
-  .toggle{position:fixed;top:1.2rem;right:1.2rem;z-index:50;background:var(--bg-2);border:1px solid var(--border);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);}
-  footer{text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--ink-soft);font-size:.82rem;font-family:'JetBrains Mono',monospace;}
-  @media(max-width:640px){.do-dont{grid-template-columns:1fr;} .timeline li{flex-direction:column;gap:.2rem;}}
-  @media print{.toggle{display:none;} body::before{display:none;} section{page-break-inside:avoid;}}
+  h2.sec{font-family:'Inter',sans-serif;font-weight:700;font-size:1.3rem;margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;}
+  th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);}
+  th{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);text-transform:uppercase;}
+  td.sc{font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;}
+  tfoot td{font-weight:800;border-top:2px solid var(--border);}
+  ul.req{list-style:none;} ul.req li{display:flex;gap:.5rem;margin-bottom:.4rem;} ul.req li::before{content:'☐';color:var(--accent);}
+  strong{color:var(--accent);}
+  code{font-family:'JetBrains Mono',monospace;background:var(--accent-soft);color:var(--accent);padding:.1rem .4rem;border-radius:4px;font-size:.88em;}
+  .toggle{position:fixed;top:1.2rem;right:1.2rem;z-index:50;background:var(--bg-2);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;}
+  footer{text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--ink-soft);font-size:.8rem;font-family:'JetBrains Mono',monospace;}
 </style>
 </head>
 <body>
@@ -91,183 +81,203 @@
 <div class="wrap">
 
 <header>
-  <span class="eyebrow">ข้อสอบปฏิบัติ · FINAL PRACTICAL EXAM</span>
-  <h1>สร้างเว็บ <span class="g">Café Landing Page</span><br/>ด้วย Next.js</h1>
-  <p class="lead">สอบปฏิบัติล้วน — สร้างเว็บ 1 หน้าให้เสร็จ deploy ขึ้นจริง แล้วอธิบายโค้ดของตัวเองได้</p>
+  <span class="eyebrow">ข้อสอบปฏิบัติ · FINAL EXAM</span>
+  <h1>สร้างเว็บ <span class="g">Café Landing Page</span></h1>
+  <p class="lead">โจทย์ปล่อยเป็น 4 รอบ — อาจารย์จะบอกรหัสปลดล็อกเมื่อถึงเวลา</p>
   <div class="meta-bar">
-    <span class="meta-chip">⏰ <strong>13:00 – 17:00</strong> (4 ชม.)</span>
-    <span class="meta-chip">💯 <strong>100</strong> คะแนน</span>
-    <span class="meta-chip">🎁 Bonus <strong>+10</strong></span>
-    <span class="meta-chip">💻 เปิดเน็ต/เอกสารได้</span>
+    <span class="chip">⏰ <strong>13:00 – 17:00</strong></span>
+    <span class="chip">💯 <strong>100</strong> คะแนน</span>
+    <span class="chip">🔓 <strong>4</strong> รอบ</span>
   </div>
 </header>
 
-<!-- 1. โจทย์ -->
-<section id="task">
-  <div class="sec-head"><div class="sec-num">1</div><h2>โจทย์</h2></div>
-  <div class="panel accent">
-    <p>สร้างเว็บ <strong>Landing Page ร้านกาแฟ</strong> 1 หน้า ด้วย <em>Next.js + Tailwind CSS</em></p>
-    <p style="margin-top:.5rem;">ชื่อร้าน สี คอนเซปต์ — <strong>คิดเองได้อิสระ</strong> (ห้ามใช้ชื่อเดียวกับเพื่อน)</p>
-  </div>
-  <div class="panel">
-    <div class="label">โครงสร้างหน้าเว็บ (เรียงจากบนลงล่าง)</div>
-    <ol>
-      <li><strong>Navbar</strong> — โลโก้/ชื่อร้าน + เมนู 3 ลิงก์</li>
-      <li><strong>Hero</strong> — ชื่อร้านตัวใหญ่ + คำโปรย + ปุ่ม CTA</li>
-      <li><strong>Menu</strong> — แสดงรายการเครื่องดื่ม <em>อย่างน้อย 6 รายการ</em> (ใช้ข้อมูลที่ให้ด้านล่าง)</li>
-      <li><strong>Feature / จุดเด่นร้าน</strong> — 3 การ์ด</li>
-      <li><strong>Footer</strong> — ที่อยู่ เวลาเปิด-ปิด ติดต่อ</li>
-    </ol>
-  </div>
-</section>
-
-<!-- 2. DATA -->
-<section id="data">
-  <div class="sec-head"><div class="sec-num">2</div><h2>ข้อมูลที่ให้ (copy ไปใช้ได้เลย)</h2></div>
-  <div class="panel">
-    <p style="margin-bottom:.4rem;font-size:.92rem;color:var(--ink-soft);">ไม่ต้องเสียเวลาคิดเนื้อหา — โฟกัสที่โค้ดกับดีไซน์ (จะเพิ่ม/แก้รายการเองก็ได้)</p>
-<pre><span class="c">// ใช้ array นี้ทำ Menu section</span>
-<span class="k">const</span> menu = [
-  { id: <span class="n">1</span>, name: <span class="s">"Espresso"</span>,      price: <span class="n">55</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"เข้มข้น กลิ่นหอม"</span> },
-  { id: <span class="n">2</span>, name: <span class="s">"Latte"</span>,         price: <span class="n">65</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"นุ่มละมุน นมสด"</span> },
-  { id: <span class="n">3</span>, name: <span class="s">"Cappuccino"</span>,    price: <span class="n">65</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"ฟองนมหนานุ่ม"</span> },
-  { id: <span class="n">4</span>, name: <span class="s">"Iced Americano"</span>,price: <span class="n">60</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"สดชื่น ไม่ใส่นม"</span> },
-  { id: <span class="n">5</span>, name: <span class="s">"Matcha Latte"</span>,  price: <span class="n">75</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"ชาเขียวญี่ปุ่นแท้"</span> },
-  { id: <span class="n">6</span>, name: <span class="s">"Cocoa"</span>,         price: <span class="n">60</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"หวานมัน เด็กชอบ"</span> },
-];</pre>
-  </div>
-</section>
-
-<!-- 3. REQUIREMENTS -->
-<section id="req">
-  <div class="sec-head"><div class="sec-num">3</div><h2>เกณฑ์บังคับ (ต้องมีครบ)</h2></div>
-
-  <div class="panel">
-    <div class="label">A · โครงสร้างโค้ด (บังคับ)</div>
-    <ul class="req">
-      <li><strong>แยก Component แยกไฟล์</strong> ใน <code>app/components/</code> — อย่างน้อย 5 ไฟล์ (Navbar, Hero, Menu, MenuCard, Footer)</li>
-      <li><code>app/page.js</code> มีแค่ <code>import</code> + เรียง component — <em>ห้ามยัดโค้ดทั้งหมดไว้ไฟล์เดียว</em></li>
-      <li>ทุก component ใช้ <code>export default</code></li>
-    </ul>
-  </div>
-
-  <div class="panel">
-    <div class="label">B · Props + Array.map (บังคับ — หัวใจของข้อสอบ)</div>
-    <ul class="req">
-      <li>สร้าง component <code>&lt;MenuCard /&gt;</code> ที่<strong>รับ props</strong> อย่างน้อย 3 ตัว (เช่น name, price, desc)</li>
-      <li>ใน <code>Menu</code> ใช้ <code>.map()</code> วน array ข้างบน → สร้าง <code>&lt;MenuCard /&gt;</code> ทีละอัน</li>
-      <li>ใส่ <code>key</code> ให้ถูกต้อง (ใช้ <code>id</code>)</li>
-      <li>Feature section ใช้ <code>.map()</code> ด้วย (array ของ 3 จุดเด่น)</li>
-    </ul>
-  </div>
-
-  <div class="panel">
-    <div class="label">C · Design (ใช้หลัก 5 ข้อที่เรียนมา)</div>
-    <ul class="req">
-      <li><strong>Visual Hierarchy</strong> — ชื่อร้านเด่นสุด ราคา/รายละเอียดรองลงมา</li>
-      <li><strong>Spacing</strong> — แต่ละ section เว้นระยะ (<code>py-16</code> ขึ้นไป) ไม่อัดแน่น</li>
-      <li><strong>Color</strong> — เลือกชุดสีที่เข้ากัน (สีหลัก + neutral + สีเน้น) ไม่ใช้สีมั่ว</li>
-      <li><strong>Consistency</strong> — การ์ดทุกใบ/ปุ่มทุกอัน หน้าตาเหมือนกัน (มุมโค้ง เงา ระยะ)</li>
-      <li><strong>Responsive</strong> — เปิดบนมือถือแล้วไม่พัง (Menu ต้องเรียงเป็น 1 คอลัมน์บนจอเล็ก)</li>
-    </ul>
-  </div>
-
-  <div class="panel">
-    <div class="label">D · Git + Deploy (บังคับ)</div>
-    <ul class="req">
-      <li>Push ขึ้น <strong>GitHub</strong> (repo public) — commit อย่างน้อย <strong>3 ครั้ง</strong> ระหว่างทำ</li>
-      <li>Deploy ขึ้น <strong>Vercel</strong> — เปิด URL แล้วเว็บทำงานจริง</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 4. BONUS -->
-<section id="bonus">
-  <div class="sec-head"><div class="sec-num">4</div><h2>ข้อ Bonus (+10 คะแนน — ทำถ้ามีเวลาเหลือ)</h2></div>
-  <div class="panel success">
-    <p style="margin-bottom:.6rem;"><strong>ทำข้อบังคับให้เสร็จก่อน</strong> แล้วค่อยแตะ bonus — ทำ bonus แต่งานหลักไม่เสร็จ = เสียคะแนนมากกว่าได้</p>
-    <table>
-      <tr><th>ข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
-      <tr><td>B1</td><td>เชื่อม <strong>Supabase</strong> — ย้าย array เมนูไปเก็บใน database แล้วดึงมาแสดง</td><td class="sc">+10</td></tr>
-      <tr><td>B2</td><td>เพิ่ม section <strong>"เมนูร้อน"</strong> แยกออกมา โดยใช้ <code>.filter()</code> กรองเฉพาะ <code>tag === "Hot"</code> แล้ว <code>.map()</code> ต่อ</td><td class="sc">+5</td></tr>
-      <tr><td>B3</td><td>ใส่ <strong>hover effect / animation</strong> ที่การ์ด (<code>hover:scale-105 transition</code>)</td><td class="sc">+3</td></tr>
-    </table>
-    <p style="font-size:.85rem;color:var(--ink-soft);margin-top:.5rem;">* bonus รวมกันได้สูงสุด +10 คะแนน (คะแนนเต็มไม่เกิน 110)</p>
-  </div>
-</section>
-
-<!-- 5. GRADING -->
-<section id="grade">
-  <div class="sec-head"><div class="sec-num">5</div><h2>เกณฑ์การให้คะแนน</h2></div>
-  <div class="panel">
-    <table>
-      <tr><th>หัวข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
-      <tr><td>รันได้</td><td>โปรเจกต์รันได้ ไม่มี error ค้างจอ</td><td class="sc">10</td></tr>
-      <tr><td>Components</td><td>แยกไฟล์ครบ 5 · page.js สะอาด</td><td class="sc">15</td></tr>
-      <tr><td>Props</td><td>MenuCard รับ props ถูกต้อง ใช้งานได้จริง</td><td class="sc">15</td></tr>
-      <tr><td>Array.map</td><td>map ถูก · มี key · Feature ก็ใช้ map</td><td class="sc">15</td></tr>
-      <tr><td>Design</td><td>หลัก 5 ข้อ (hierarchy/spacing/color/consistency)</td><td class="sc">20</td></tr>
-      <tr><td>Responsive</td><td>มือถือไม่พัง · Menu เรียง 1 คอลัมน์บนจอเล็ก</td><td class="sc">15</td></tr>
-      <tr><td>Git + Deploy</td><td>GitHub 3 commits + Vercel URL เปิดได้</td><td class="sc">10</td></tr>
-      <tfoot><tr><td colspan="2">รวม</td><td class="sc">100</td></tr></tfoot>
-    </table>
-  </div>
-</section>
-
-<!-- 6. RULES -->
-<section id="rules">
-  <div class="sec-head"><div class="sec-num">6</div><h2>กติกาการใช้เครื่องมือ</h2></div>
-  <div class="do-dont">
-    <div class="col do">
-      <h4>✓ ใช้ได้</h4>
-      <ul>
-        <li>เอกสาร Tailwind / Next.js / MDN</li>
-        <li>สไลด์ + teaching guide ที่เรียนมา</li>
-        <li>โค้ดเก่าของตัวเอง (Day 4-6)</li>
-        <li>21st.dev / component สำเร็จ (ถ้าอธิบายได้)</li>
-        <li>ถาม AI ให้<em>อธิบาย</em>โค้ด</li>
-        <li>ถาม AI แก้ error</li>
-      </ul>
-    </div>
-    <div class="col dont">
-      <h4>✗ ห้าม</h4>
-      <ul>
-        <li>ให้ AI generate ทั้งหน้าแล้ว copy ทั้งดุ้น</li>
-        <li>คัดลอกงานเพื่อน</li>
-        <li>ใช้ template สำเร็จรูปทั้งเว็บ</li>
-        <li>ส่งงานเก่า (Portfolio) มาแทน</li>
-        <li>คุยกัน/ส่งไฟล์กันระหว่างสอบ</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 7. SUBMIT -->
-<section id="submit">
-  <div class="sec-head"><div class="sec-num">7</div><h2>วิธีส่งงาน (ภายใน 17:00)</h2></div>
-  <div class="panel accent">
-    <p>ส่งใน <strong>Google Classroom</strong> 3 อย่าง:</p>
-    <ol style="margin-top:.5rem;">
-      <li><strong>GitHub URL</strong> — เช่น <code>github.com/yourname/cafe-landing</code> (ต้อง public)</li>
-      <li><strong>Vercel URL</strong> — เช่น <code>cafe-landing-xxx.vercel.app</code> (ต้องเปิดได้)</li>
-      <li><strong>Screenshot</strong> หน้าเว็บ 1 รูป (desktop) + 1 รูป (มือถือ)</li>
-    </ol>
-  </div>
-  <div class="panel">
-    <div class="label">✅ Checklist ก่อนส่ง</div>
-    <ul class="req">
-      <li>เปิด Vercel URL แล้วเว็บขึ้นจริง (ไม่ใช่หน้า error)</li>
-      <li>เปิดบนมือถือแล้วไม่พัง</li>
-      <li>GitHub repo เป็น <strong>public</strong> (ไม่งั้นอาจารย์เปิดไม่ได้)</li>
-      <li>มี commit อย่างน้อย 3 ครั้ง</li>
-      <li>Console ไม่มี error สีแดง (กด F12 เช็ก)</li>
-    </ul>
-  </div>
-</section>
-
-<footer>ข้อสอบปฏิบัติ · 13:00–17:00 · โชคดีครับ ☕</footer>
+<div class="panel accent">
+  <div class="label">📌 กติกา</div>
+  <ul style="margin-left:1.2rem;">
+    <li>โจทย์แต่ละรอบ<strong>ปลดล็อกด้วยรหัส</strong> ที่อาจารย์บอกในห้อง</li>
+    <li>ทำรอบก่อนให้เสร็จ + <strong>commit</strong> ก่อนรับรอบถัดไป</li>
+    <li>รอบหลังอาจให้<strong>กลับไปแก้โค้ดรอบก่อน</strong> — ต้องรู้ว่าโค้ดตัวเองอยู่ไฟล์ไหน</li>
+    <li>ชื่อร้าน สี คอนเซปต์ <strong>คิดเองอิสระ</strong> (ห้ามซ้ำเพื่อน)</li>
+  </ul>
 </div>
+
+<h2 class="sec">🔓 โจทย์</h2>
+
+<!-- ROUND 1 — เปิดตั้งแต่ต้น -->
+<div class="round open" id="r1">
+  <div class="round-head">
+    <div class="rnum">1</div>
+    <div class="rtitle"><h2>Setup + Navbar + Hero</h2><div class="rtime">13:00 – 13:45 · commit ก่อน 13:45</div></div>
+    <div class="rstate">🔓</div>
+  </div>
+  <div class="content show">
+    <div class="task">
+      <p><strong>1. สร้างโปรเจกต์</strong></p>
+      <pre>npx create-next-app@latest cafe-landing
+# TypeScript: No | ESLint: Yes | Tailwind: Yes
+# src/: No | App Router: Yes | Turbopack: Yes | alias: No</pre>
+      <p><strong>2. push ขึ้น GitHub</strong> (repo public) — commit แรกให้เสร็จก่อน 13:45</p>
+      <p><strong>3. สร้าง 2 components</strong> ใน <code>app/components/</code></p>
+      <ul>
+        <li><code>Navbar.js</code> — ชื่อร้าน + เมนู 3 ลิงก์</li>
+        <li><code>Hero.js</code> — ชื่อร้านตัวใหญ่ + คำโปรย + ปุ่ม CTA · เต็มจอ จัดกลาง</li>
+      </ul>
+      <p><code>page.js</code> ต้องมีแค่ <code>import</code> + เรียง component</p>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 2 -->
+<div class="round" id="r2">
+  <div class="round-head">
+    <div class="rnum">2</div>
+    <div class="rtitle"><h2>🔒 ล็อกอยู่</h2><div class="rtime">ปลดล็อก 13:45</div></div>
+    <div class="rstate">🔒</div>
+  </div>
+  <div class="lockbox">
+    <div class="lockmsg">รออาจารย์ประกาศรหัสเมื่อถึงเวลา — ทำรอบ 1 ให้เสร็จ + commit ก่อน</div>
+    <div class="keyrow">
+      <input type="text" id="k2" placeholder="ใส่รหัสปลดล็อก" autocomplete="off" onkeydown="if(event.key==='Enter')unlock(2)">
+      <button id="b2" onclick="unlock(2)">ปลดล็อก</button>
+    </div>
+    <div class="err" id="e2">❌ รหัสไม่ถูกต้อง</div>
+  </div>
+  <div class="content" id="c2"></div>
+</div>
+
+<!-- ROUND 3 -->
+<div class="round" id="r3">
+  <div class="round-head">
+    <div class="rnum">3</div>
+    <div class="rtitle"><h2>🔒 ล็อกอยู่</h2><div class="rtime">ปลดล็อก 15:00</div></div>
+    <div class="rstate">🔒</div>
+  </div>
+  <div class="lockbox">
+    <div class="lockmsg">รออาจารย์ประกาศรหัสเมื่อถึงเวลา</div>
+    <div class="keyrow">
+      <input type="text" id="k3" placeholder="ใส่รหัสปลดล็อก" autocomplete="off" onkeydown="if(event.key==='Enter')unlock(3)">
+      <button id="b3" onclick="unlock(3)">ปลดล็อก</button>
+    </div>
+    <div class="err" id="e3">❌ รหัสไม่ถูกต้อง</div>
+  </div>
+  <div class="content" id="c3"></div>
+</div>
+
+<!-- ROUND 4 -->
+<div class="round" id="r4">
+  <div class="round-head">
+    <div class="rnum">4</div>
+    <div class="rtitle"><h2>🔒 ล็อกอยู่</h2><div class="rtime">ปลดล็อก 16:00</div></div>
+    <div class="rstate">🔒</div>
+  </div>
+  <div class="lockbox">
+    <div class="lockmsg">รออาจารย์ประกาศรหัสเมื่อถึงเวลา</div>
+    <div class="keyrow">
+      <input type="text" id="k4" placeholder="ใส่รหัสปลดล็อก" autocomplete="off" onkeydown="if(event.key==='Enter')unlock(4)">
+      <button id="b4" onclick="unlock(4)">ปลดล็อก</button>
+    </div>
+    <div class="err" id="e4">❌ รหัสไม่ถูกต้อง</div>
+  </div>
+  <div class="content" id="c4"></div>
+</div>
+
+<h2 class="sec">💯 เกณฑ์การให้คะแนน</h2>
+<div class="panel">
+  <table>
+    <tr><th>หัวข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
+    <tr><td>รันได้</td><td>ไม่มี error ค้างจอ</td><td class="sc">10</td></tr>
+    <tr><td>Components</td><td>แยกไฟล์ครบ · page.js สะอาด</td><td class="sc">15</td></tr>
+    <tr><td>Props</td><td>MenuCard รับ props ถูกต้อง</td><td class="sc">15</td></tr>
+    <tr><td>Array.map</td><td>map ถูก · มี key · Features ใช้ map ด้วย</td><td class="sc">15</td></tr>
+    <tr><td>Design</td><td>หลัก 5 ข้อ</td><td class="sc">15</td></tr>
+    <tr><td>Responsive</td><td>มือถือไม่พัง</td><td class="sc">10</td></tr>
+    <tr><td><strong>ส่งงานทันทุกรอบ</strong></td><td><strong>commit ครบ 4 รอบ ตามเวลา</strong></td><td class="sc"><strong>20</strong></td></tr>
+    <tfoot><tr><td colspan="2">รวม</td><td class="sc">100</td></tr></tfoot>
+  </table>
+</div>
+
+<div class="panel warning">
+  <div class="label">⚠️ ส่งงานทันรอบ = 20 คะแนน</div>
+  <p>คิดจากเวลาใน <code>git log</code> จริง — <strong>รอบละ 5 คะแนน</strong></p>
+  <p style="margin-top:.4rem;font-size:.9rem;">commit เท่าที่ทำได้ ณ เวลานั้น (ยังไม่เสร็จก็ commit) · ไม่ต้องตรงเป๊ะวินาที (±10 นาที)</p>
+</div>
+
+<h2 class="sec">🎁 Bonus (+10)</h2>
+<div class="panel">
+  <table>
+    <tr><th>ข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
+    <tr><td>B1</td><td>เชื่อม <strong>Supabase</strong> — ย้าย array เมนูไปเก็บใน database</td><td class="sc">+10</td></tr>
+    <tr><td>B2</td><td>section <strong>"เมนูร้อน"</strong> แยก ใช้ <code>.filter()</code> กรอง <code>tag === "Hot"</code></td><td class="sc">+5</td></tr>
+    <tr><td>B3</td><td><strong>hover effect</strong> ที่การ์ด (<code>hover:scale-105 transition</code>)</td><td class="sc">+3</td></tr>
+  </table>
+  <p style="font-size:.82rem;color:var(--ink-soft);margin-top:.5rem;">* รวม bonus สูงสุด +10 · ทำข้อบังคับเสร็จก่อน</p>
+</div>
+
+<h2 class="sec">📤 ส่งงาน (ก่อน 17:00)</h2>
+<div class="panel accent">
+  <p>ส่งใน <strong>Google Classroom</strong>:</p>
+  <ul class="req" style="margin-top:.5rem;">
+    <li><strong>GitHub URL</strong> (repo public)</li>
+    <li><strong>Vercel URL</strong> (เปิดได้จริง)</li>
+    <li><strong>Screenshot</strong> desktop 1 รูป + มือถือ 1 รูป</li>
+  </ul>
+</div>
+
+<footer>ข้อสอบปฏิบัติ · 4 รอบ · โชคดีครับ ☕</footer>
+</div>
+
 <script>
+// ── เนื้อหาโจทย์รอบ 2-4 ถูกเข้ารหัส AES-256-GCM ──
+// เปิด view-source เห็นก็ถอดไม่ได้ ถ้าไม่มีรหัส
+const LOCKED = {"2":{"salt":"CIyUHc+z+VyMdj9PT6MXeA==","iv":"v8Y9L9qX3ATXCqba","data":"bl7gdq9t8o7PWmz3f1Wxzsni9nXmmeAwnxIb/Sd5TQg7MlmsQl0l9yiA6uovIzA2PeZUFnz+aBm4FqZsUtouv9rgGMCg/eNHwgS/1NyiWT7+UjTZcc9rJ9MTRFjK5LmJ+EnEp8IldyIbqrS2fJHpBzZO9mBTNW9gGDLtbqD1qoatyyjdjrxhRbdYXlN58HfYm6BEomUpagvon58wHcXWAPqD3g7N0o2r/1+u+iQpyczP6ZZmvQV52vxDMavp0/rE2HMhs5dhF5TDBWW85n7vmA1f4Q1Y8/x3jsI5UbFbXBSkGf2A//Gro+QAHfXPyB5+KLLLS6e6SseR/9lEKZL+rHJodgn8xlpmQMwDhXkKmP6Bwk+6JYkiJELjvoJ/KVRiwg+ktzuD7gNUjKqdcl8SqLDw16SHVf6dg/5Z7I6/iOJ/5/qR7MnCLLqrCo3PqP53tAIHftaFFbo20ZIyB7GKxDCv4opNtJ4CuqTtPiuL/E31CpDB/IOMaglxPExvK0es6Oo9ttYvMR01VcLipenJheQxdOsplBH8n7jZPGG88gJlbFUHnpC6RrGOb4kiU/wQEHvq7N1gkbvQabznlI6/+b5lJ6M20quByAgeYK4WN4CUmQbTyOEyc0AEtcZJ10uffuvnkt6erWL/D4K4Ub8llkTx6LcJHPzlEGoHW5MMWe547QdizT/Rzg+CablzlT4XuY9M1KLJbwWLf9ky9dky62AiOdMlU1WiM47HzKoRx4l+R1Ka84c4XY5Sa1lQpkiklOqWfcuGW0h3EAxcnEwgcIPAMEjTaZ9wM0uTBwmF2KTMkfbq1uVmQlpZpcxJA2JW3r5/cD3d1k4apYhd1DI+ALbwMkK0c0Q0GXaWRCTghciR+z1XrJ0Ti7Ba+gO7cf7KLQBD6aIWoQ/aS/b9KtOpXgIoElHZZbLvpMzHyRIxA0KiPZTXJCK6dQigyO95Fgfn/ERHAxRWJilLNbtuuLIjV4A0tC5kEwWSiwVAaOR4NCpnjiQQXLOaXNtF0wwrxdIpyFKvOY9nXVJrbw6UPSoj2HLj1FtWwGlTHSG3AFPS6c0boLSmytaMUBOukB6CihzO1GO+w3Dfp2hBk/cST+ktbdNZYjQpoqG/mkCr1TQ6x9mCi9wDuETmvQqPDDf4utG28R/V7wreC1DBqH+TkR2csyptRVlIwD9E1QZt3QT53qBcTAFv+KVv6Vx4Kpn/fhGz1EkMGLIdKk7mCz05KDKl8TYQk2oU2GOTFreFWhr58iShiIKLlC4tMTqBQCCwORfc7BUbEF6fUZjZez2e4vuG/w9Rc0/YDckCq9jAzzWH0NiYPeNgqjjDpZIOM9Xq0e2mDD9ZE2dS+zarrnikjkGQxVlOR0LHeoPZdMq14LmQVSnvmKMR8EmnzEzLn6jaiC0bZ4AGvvQDbmp1huq5Jphzu/U+eS6F1+59bmjDsQbhxwUYjiH79vMI4c3vhRgfZSFTUbW+v4+/6pl9sDQwrZ8Nd4adNOAtXdGM/lGxRIb/fTAjEe7jhUyZfJ0O4uM7ANvKFdI0bAcJyqRpHfQBHqORoNCzGrRnUQ5MyzLG8PCTp6kWMLD7ADhWibDAQ8qCFfA/fIIlHHszstfnFYkqqNF7gLh08OIsiQfe+s/QOpzfZqjE8DWJGd+mYmJ6x1opXs7PVKCiF2qEPTW8OyRMPYg/Gfhg4Qx1xmo6KSgRpydqoHS5SWBYenqbnVbgH7jQ/sUJ4fWPIrOkb775RRn1EqQwUS7GnMxihdYG2aP7IYdJ3/rVQjGunP3HBRTZU9WOmT0Lsa5Dph0s4orZfXw9gOd57ynhOkhk8in9XkcwYS446kS2xfJulNEm8cs0pkYx7hYNU9+HwE3RTJsQ9yY3bu0GVY1NG6tC5HLVLQ6E3tWZlNlDPK9z2+bbCyb3U+W73XrFBAJXtjWIDm+IJye+g1vcB+l/Xye+QtpBS3Fb0guC3jro/SXAlA=="},"3":{"salt":"/He7bvXj+6+lRZmP5wsDlg==","iv":"Y3jySe2ixVr8eVpU","data":"LPfNHDm1GbbmJ0wctgtBEQfAJaovqja8KMB1Eu6K4B21FJ1gfWT3BwmhNbGFM7An5gvf+IqxcvBZC1PZcUtdBrkg4PcPoFccRqqHFKB8xxk1agablJj5VIKbWLV6HQ+Z1WKz4OqRHQQYOZs+nrH8YQFq2ovA2lNq4BTiaY1QlvhRAoFiF2/W1NUzLMX4u3wH8GIHncynvV/WgWywJxGUT53TGi86YRrdevlsR4sa2cehLZDAjNnTeF85Ufi5mT1a/tf3VvodpHGwI9M2cykq1FruO3xk8Ko3VkrJsaEl+WoDubM6nL+/W06BWxVaBazx2EzoosSXa7Oy7RrfMKj/4Kg+ljhhdw5hs0Sgm6klFsr/X11ITFMZQ57bcRGJ74IM9pd8ilq/WuMs5gzIi2cxsGxap6qtX8jOybozGv3iSK3/+vb2BoAMt3jI/cI3A1EG4HGbF+L7GtjuKtNoM0wAG20qIa8UpjqAR/Csi1SVZBch5V8ip/G1WeIlARrWz81oCYnKnjhWDByzpv6qpnTUlCmX156bse9d7i7B04i7vICPdBCzd8//VUQhHAd+6OTVygMafyYb18tQJ7Ilsuw1xOSywakXqUGVuAeUqqLhq4Kv3d67QTqsfVRJ/n5NvP2TsxD4UjTQoOVq4/WovrvPWIpsBApJYluLlGfRin67wuCdx2ACW1cEQaIKbNP4YQqPInrbxRRq6UqQJmGsecbx5t1x53RdlMIFDf9Yq+K2Ylw4JYkLYTX0I9WiuPzN0JMKvm02k/X808+2Xxp2V5uJMorKQtRddm3A+3oEJFUVl8XNOlTrjG39fRzf8DPpXSLjE/cn67F6d6u5dEFkJ9UrEKQawTnMfGqPjONCE0YQL+vYqMItCF+W7Tfs3ABzXjFx6zxY+dmzttFAG0+mfNH39o6vx4Ny1j486d62TwHK9NJZjAUEhtGvpOyIcH6deSD7Ru9do0AU0YM6UFnzQowyIxCpIXbHscvW+ymbJgXgAwH0AzeWSbAuSiJ9tYM7uomZN0bH9U4Rko6ErFSVAzEUClicq4UuCod/vU1wjUaVW282+84PQ17h0h2mml29CzvW2UsTbPfCzg5DIGD4Mqb2QYl2JsyKQNNnAw/OWXo40UWnD060gUghcsPU8Z0D2kBen4i97PjL4xNUxRFnUmOWHAUiIC1pmFC9w7xBIlyrAP7gXffAwnWmPc2xGqEsj6LWyxbUDfOoKB1HHKvxJq0q4MWYcAgQSDwMBCgUsQXu9V2n0SEFj/FV2/R+kcupuRjWlpINpclNAMQ11iIFVE42/UVdCbjw0k62DtSgxcCGyqyXmd1zoD08hO6n8rua+yKqa7b3gM0OfRXJelfh9Evodm6ozDVkLJ1RUdGVJsq3atjD3vxL5tQOgIOzaRTgoAew6YjPqavgBjMmYpaz32VwLteZCJpdHQJV95evQ2ROaMuLNSai9hqJwuAylmHopDrxfeIwZesbNCBBXZl2HhjMjkKsP8xVHte1zjCYn4BN5wi4SyT7Pbuc39e2E075louhCw0cZlkuqDHnov0qNvYZo4e2UqNFVZvWXlwZMC6XQ0ngnwLwb3gi6vx+KYEB63KqttjTE17Gsa1JRsO7mJonD1nnXfOFEyTRc2SDQ/irXA=="},"4":{"salt":"lStZE18uKtHfmHDKdBC0Fw==","iv":"ZSNVvS+mgBPCqr7X","data":"FCZ0cAt9RVVmcrb/Fj8X96Gjxb4KPdhdXutYKSw89Fg1ki1HaMLU2TF0XXB2XcPOggRefI9d8Z3yxh7u+lVSgYUFuHaWfNB/pIKn0igDkaH4EYf82MWSd1WJOQpnw4FoYu4ysfKI8d3MY1h1huUgY8iEKQJW7zHQi01M7iXzn8GZDZL0njzMh0I0jrwon3byuzjN0LL5aZrDlDQQoN5UwwClr3tTeI0LROzKEry1Zsj++JdGIYIVHhpBYJKxwL98OZcXX7KNQetX+7Aq03rqKBsvqwWq11DBQb2WfaIT/pQUc4uuzNLEi7gxnUUA7xVcMFPquz4zMvjGH504uXlueWVHlIlhWwMeibr52FUOXm/wLxp60lfQvLnduWxRQJAwdJQpMSxokEAWR/ahPefs0DpDNN9pMdedlMCs372HtgrTc0R1O2da7VbxHaLmcBbLWZtjt0PmaXuwCGrT08eq1GtLyHvhfRHOzJDawH2EbSFD/yjdElhk7AhhTwi5eFpzS2tV/66LbVYa4fTke8PrAWnrmY2tNLca2tDpD6EZRxLbUTAcr60v9GDs4l4fI+rxSmWjYhVrbdRDSTBE68BK1tEoAP10MOH0Axb1u+7g9e1HSEAT5xNKnOUM52SbjPSkj4Ak3QrrctBAyjJ6TF1EzHb5f/LM540Q0Di9vZzDtpCyirDI9UaFsOao57bSNfzOsSEJfJTEBG9p6poKlvZFFBD+XzsB0G2OMLqC4JrgiY86xxEtEQ6Rkcl9vckYxRiUFWdFaTWTSleVnn0uT+CQd4RoaJ78L7Cbvn0Ja6lXWIvn/fvcC0/OSyLDqlA5uXbmJGDO5w0urt9vjz+BEabDP0BDP3gQl3c50mpDY595YjWiEdrZEFliCtnTpgWiJbUfwS4+dHCpphGu5g4X1jCE463ip4WA2QdY9h5OKlVBabIT6KOf5Us7qOy9WvYTJqCcGsaraYYoWGL26HSAGqKKM3LTtNNrfNAt8PCc3JBz4jbbqBdEcP44wVC/H/MFwJs47ZXO/KStn7ShXNtNBZRjXdEqVUORBpdXY8ifQvfrDE71QQqKmvZZRVQhnYBZeiVJeaGczzWLgR8BlJKjsaSyuv1O8EYmBtqaWcw34db0ZMVkp2ZWIgNVv11uH+VVbu178DytxQ0Z1tj7FVf/JrGkcWEEpZrt1kqBEs71yioajt9CLIOEjR9d0WQQdBlxgk3+UxEYG7xBLaELzfUCx7vxXpjUjrGRrbPZ141bZE0c+gM7bHqI80r3R262+BaBoNn2hhgawg9H4gBNkHuItl6/p2xLSqDTWT84aDw6YgRjU5kCd1w3TsnJIFmf6KLSXtPogtySkG3HOHUA2r8S5Q=="}};
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function decrypt(round, password) {
+  const o = LOCKED[round];
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: b64(o.salt), iterations: 250000, hash: 'SHA-256' },
+    baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+  );
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(o.iv) }, key, b64(o.data));
+  return new TextDecoder().decode(plain);
+}
+
+async function unlock(n) {
+  const pass = document.getElementById('k' + n).value.trim();
+  const btn = document.getElementById('b' + n);
+  const err = document.getElementById('e' + n);
+  err.classList.remove('show');
+  if (!pass) return;
+  btn.disabled = true; btn.textContent = 'กำลังถอด...';
+  try {
+    const html = await decrypt(n, pass);
+    const round = document.getElementById('r' + n);
+    const content = document.getElementById('c' + n);
+    content.innerHTML = html;
+    content.classList.add('show');
+    round.classList.add('open');
+    round.querySelector('.lockbox').style.display = 'none';
+    round.querySelector('.rstate').textContent = '🔓';
+    round.querySelector('.rtitle h2').textContent = 'ปลดล็อกแล้ว';
+    localStorage.setItem('cafe_exam_r' + n, pass);  // จำไว้ กัน refresh แล้วหาย
+    content.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (e) {
+    err.classList.add('show');   // ถอดไม่ได้ = รหัสผิด (AES-GCM ตรวจ integrity ให้)
+    btn.disabled = false; btn.textContent = 'ปลดล็อก';
+  }
+}
+
+// ปลดล็อกอัตโนมัติถ้าเคยใส่รหัสถูกแล้ว (กัน refresh แล้วหลุด)
+window.addEventListener('DOMContentLoaded', () => {
+  [2,3,4].forEach(n => {
+    const saved = localStorage.getItem('cafe_exam_r' + n);
+    if (saved) { document.getElementById('k' + n).value = saved; unlock(n); }
+  });
+});
+
 function tt(){const e=document.documentElement,c=e.getAttribute('data-theme'),n=c==='dark'?'light':'dark';e.setAttribute('data-theme',n);document.querySelector('.toggle').textContent=n==='dark'?'☀️':'🌙';}
 </script>
 </body>
