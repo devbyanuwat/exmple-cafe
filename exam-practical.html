@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข้อสอบปฏิบัติ · Next.js Café Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fafafa; --bg-2:#fff; --ink:#1a1a2e; --ink-soft:#4a4a6a;
+    --accent:#06b6d4; --accent-soft:#cffafe; --accent-2:#8b5cf6;
+    --border:#e5e7eb; --success:#10b981; --warning:#f59e0b; --danger:#ef4444;
+  }
+  [data-theme="dark"]{--bg:#0f0f1a;--bg-2:#1a1a2e;--ink:#f4f4f5;--ink-soft:#a1a1aa;--border:#2a2a3a;--accent-soft:#164e5a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--ink);line-height:1.65;position:relative;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(6,182,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+
+  header{text-align:center;margin-bottom:2rem;}
+  .eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:.4rem 1rem;border-radius:999px;letter-spacing:.1em;margin-bottom:1rem;}
+  h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:.6rem;}
+  h1 .g{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .lead{font-size:1.05rem;color:var(--ink-soft);max-width:640px;margin:0 auto;}
+
+  .meta-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.2rem;}
+  .meta-chip{font-family:'JetBrains Mono',monospace;font-size:.75rem;background:var(--bg-2);border:1px solid var(--border);padding:.4rem .8rem;border-radius:999px;color:var(--ink-soft);}
+  .meta-chip strong{color:var(--accent);}
+
+  section{margin-bottom:2rem;scroll-margin-top:2rem;}
+  .sec-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--border);}
+  .sec-num{font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));min-width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;}
+  .sec-head h2{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:-.02em;}
+
+  .panel{background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:1.3rem;margin-bottom:.9rem;box-shadow:0 8px 24px rgba(6,182,212,.05);}
+  .panel.accent{border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--bg-2));}
+  .panel.warning{border-left:4px solid var(--warning);background:linear-gradient(135deg,#fff7ed,var(--bg-2));}
+  .panel.danger{border-left:4px solid var(--danger);background:linear-gradient(135deg,#fef2f2,var(--bg-2));}
+  .panel.success{border-left:4px solid var(--success);background:linear-gradient(135deg,#ecfdf5,var(--bg-2));}
+  [data-theme="dark"] .panel.warning{background:linear-gradient(135deg,rgba(245,158,11,.1),var(--bg-2));}
+  [data-theme="dark"] .panel.danger{background:linear-gradient(135deg,rgba(239,68,68,.1),var(--bg-2));}
+  [data-theme="dark"] .panel.success{background:linear-gradient(135deg,rgba(16,185,129,.1),var(--bg-2));}
+
+  .label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;font-weight:700;}
+  ul,ol{margin-left:1.3rem;} li{margin-bottom:.4rem;}
+  strong{color:var(--accent);font-weight:700;}
+  em{color:var(--accent-2);font-style:normal;font-weight:600;}
+  code{font-family:'JetBrains Mono',monospace;background:var(--accent-soft);color:var(--accent);padding:.12rem .4rem;border-radius:4px;font-size:.88em;}
+
+  pre{background:#1e1e2e;color:#cdd6f4;padding:1.1rem 1.3rem;border-radius:11px;font-family:'JetBrains Mono',monospace;font-size:.83rem;line-height:1.55;overflow-x:auto;margin:.6rem 0;position:relative;}
+  pre::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:11px 11px 0 0;}
+  pre .c{color:#6c7086;} pre .k{color:#f38ba8;} pre .s{color:#a6e3a1;} pre .n{color:#fab387;}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0;}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--border);}
+  th{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;}
+  td.sc{font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;white-space:nowrap;}
+  tfoot td{font-weight:800;border-top:2px solid var(--border);border-bottom:none;}
+
+  .timeline{list-style:none;margin-left:0;}
+  .timeline li{display:flex;gap:1rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px dashed var(--border);}
+  .timeline li:last-child{border-bottom:none;}
+  .tm{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);min-width:110px;flex-shrink:0;font-size:.88rem;}
+
+  .req{list-style:none;margin-left:0;}
+  .req li{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.5rem;}
+  .req li::before{content:'☐';color:var(--accent);font-size:1.15rem;flex-shrink:0;line-height:1.3;}
+
+  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .col{border-radius:12px;padding:1.1rem;}
+  .col.do{background:#ecfdf5;border:1px solid #a7f3d0;}
+  .col.dont{background:#fef2f2;border:1px solid #fecaca;}
+  [data-theme="dark"] .col.do{background:rgba(16,185,129,.1);}
+  [data-theme="dark"] .col.dont{background:rgba(239,68,68,.1);}
+  .col h4{font-family:'Inter',sans-serif;font-weight:700;margin-bottom:.5rem;}
+  .col.do h4{color:var(--success);} .col.dont h4{color:var(--danger);}
+  .col ul{list-style:none;margin-left:0;}
+  .col li{display:flex;gap:.5rem;font-size:.9rem;margin-bottom:.35rem;}
+  .col.do li::before{content:'✓';color:var(--success);font-weight:700;}
+  .col.dont li::before{content:'✗';color:var(--danger);font-weight:700;}
+
+  .toggle{position:fixed;top:1.2rem;right:1.2rem;z-index:50;background:var(--bg-2);border:1px solid var(--border);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.1);}
+  footer{text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--ink-soft);font-size:.82rem;font-family:'JetBrains Mono',monospace;}
+  @media(max-width:640px){.do-dont{grid-template-columns:1fr;} .timeline li{flex-direction:column;gap:.2rem;}}
+  @media print{.toggle{display:none;} body::before{display:none;} section{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="tt()">🌙</button>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">ข้อสอบปฏิบัติ · FINAL PRACTICAL EXAM</span>
+  <h1>สร้างเว็บ <span class="g">Café Landing Page</span><br/>ด้วย Next.js</h1>
+  <p class="lead">สอบปฏิบัติล้วน — สร้างเว็บ 1 หน้าให้เสร็จ deploy ขึ้นจริง แล้วอธิบายโค้ดของตัวเองได้</p>
+  <div class="meta-bar">
+    <span class="meta-chip">⏰ <strong>13:00 – 17:00</strong> (4 ชม.)</span>
+    <span class="meta-chip">💯 <strong>100</strong> คะแนน</span>
+    <span class="meta-chip">🎁 Bonus <strong>+10</strong></span>
+    <span class="meta-chip">💻 เปิดเน็ต/เอกสารได้</span>
+  </div>
+</header>
+
+<!-- 1. โจทย์ -->
+<section id="task">
+  <div class="sec-head"><div class="sec-num">1</div><h2>โจทย์</h2></div>
+  <div class="panel accent">
+    <p>สร้างเว็บ <strong>Landing Page ร้านกาแฟ</strong> 1 หน้า ด้วย <em>Next.js + Tailwind CSS</em></p>
+    <p style="margin-top:.5rem;">ชื่อร้าน สี คอนเซปต์ — <strong>คิดเองได้อิสระ</strong> (ห้ามใช้ชื่อเดียวกับเพื่อน)</p>
+  </div>
+  <div class="panel">
+    <div class="label">โครงสร้างหน้าเว็บ (เรียงจากบนลงล่าง)</div>
+    <ol>
+      <li><strong>Navbar</strong> — โลโก้/ชื่อร้าน + เมนู 3 ลิงก์</li>
+      <li><strong>Hero</strong> — ชื่อร้านตัวใหญ่ + คำโปรย + ปุ่ม CTA</li>
+      <li><strong>Menu</strong> — แสดงรายการเครื่องดื่ม <em>อย่างน้อย 6 รายการ</em> (ใช้ข้อมูลที่ให้ด้านล่าง)</li>
+      <li><strong>Feature / จุดเด่นร้าน</strong> — 3 การ์ด</li>
+      <li><strong>Footer</strong> — ที่อยู่ เวลาเปิด-ปิด ติดต่อ</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2. DATA -->
+<section id="data">
+  <div class="sec-head"><div class="sec-num">2</div><h2>ข้อมูลที่ให้ (copy ไปใช้ได้เลย)</h2></div>
+  <div class="panel">
+    <p style="margin-bottom:.4rem;font-size:.92rem;color:var(--ink-soft);">ไม่ต้องเสียเวลาคิดเนื้อหา — โฟกัสที่โค้ดกับดีไซน์ (จะเพิ่ม/แก้รายการเองก็ได้)</p>
+<pre><span class="c">// ใช้ array นี้ทำ Menu section</span>
+<span class="k">const</span> menu = [
+  { id: <span class="n">1</span>, name: <span class="s">"Espresso"</span>,      price: <span class="n">55</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"เข้มข้น กลิ่นหอม"</span> },
+  { id: <span class="n">2</span>, name: <span class="s">"Latte"</span>,         price: <span class="n">65</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"นุ่มละมุน นมสด"</span> },
+  { id: <span class="n">3</span>, name: <span class="s">"Cappuccino"</span>,    price: <span class="n">65</span>, tag: <span class="s">"Hot"</span>,   desc: <span class="s">"ฟองนมหนานุ่ม"</span> },
+  { id: <span class="n">4</span>, name: <span class="s">"Iced Americano"</span>,price: <span class="n">60</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"สดชื่น ไม่ใส่นม"</span> },
+  { id: <span class="n">5</span>, name: <span class="s">"Matcha Latte"</span>,  price: <span class="n">75</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"ชาเขียวญี่ปุ่นแท้"</span> },
+  { id: <span class="n">6</span>, name: <span class="s">"Cocoa"</span>,         price: <span class="n">60</span>, tag: <span class="s">"Cold"</span>,  desc: <span class="s">"หวานมัน เด็กชอบ"</span> },
+];</pre>
+  </div>
+</section>
+
+<!-- 3. REQUIREMENTS -->
+<section id="req">
+  <div class="sec-head"><div class="sec-num">3</div><h2>เกณฑ์บังคับ (ต้องมีครบ)</h2></div>
+
+  <div class="panel">
+    <div class="label">A · โครงสร้างโค้ด (บังคับ)</div>
+    <ul class="req">
+      <li><strong>แยก Component แยกไฟล์</strong> ใน <code>app/components/</code> — อย่างน้อย 5 ไฟล์ (Navbar, Hero, Menu, MenuCard, Footer)</li>
+      <li><code>app/page.js</code> มีแค่ <code>import</code> + เรียง component — <em>ห้ามยัดโค้ดทั้งหมดไว้ไฟล์เดียว</em></li>
+      <li>ทุก component ใช้ <code>export default</code></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="label">B · Props + Array.map (บังคับ — หัวใจของข้อสอบ)</div>
+    <ul class="req">
+      <li>สร้าง component <code>&lt;MenuCard /&gt;</code> ที่<strong>รับ props</strong> อย่างน้อย 3 ตัว (เช่น name, price, desc)</li>
+      <li>ใน <code>Menu</code> ใช้ <code>.map()</code> วน array ข้างบน → สร้าง <code>&lt;MenuCard /&gt;</code> ทีละอัน</li>
+      <li>ใส่ <code>key</code> ให้ถูกต้อง (ใช้ <code>id</code>)</li>
+      <li>Feature section ใช้ <code>.map()</code> ด้วย (array ของ 3 จุดเด่น)</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="label">C · Design (ใช้หลัก 5 ข้อที่เรียนมา)</div>
+    <ul class="req">
+      <li><strong>Visual Hierarchy</strong> — ชื่อร้านเด่นสุด ราคา/รายละเอียดรองลงมา</li>
+      <li><strong>Spacing</strong> — แต่ละ section เว้นระยะ (<code>py-16</code> ขึ้นไป) ไม่อัดแน่น</li>
+      <li><strong>Color</strong> — เลือกชุดสีที่เข้ากัน (สีหลัก + neutral + สีเน้น) ไม่ใช้สีมั่ว</li>
+      <li><strong>Consistency</strong> — การ์ดทุกใบ/ปุ่มทุกอัน หน้าตาเหมือนกัน (มุมโค้ง เงา ระยะ)</li>
+      <li><strong>Responsive</strong> — เปิดบนมือถือแล้วไม่พัง (Menu ต้องเรียงเป็น 1 คอลัมน์บนจอเล็ก)</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="label">D · Git + Deploy (บังคับ)</div>
+    <ul class="req">
+      <li>Push ขึ้น <strong>GitHub</strong> (repo public) — commit อย่างน้อย <strong>3 ครั้ง</strong> ระหว่างทำ</li>
+      <li>Deploy ขึ้น <strong>Vercel</strong> — เปิด URL แล้วเว็บทำงานจริง</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. BONUS -->
+<section id="bonus">
+  <div class="sec-head"><div class="sec-num">4</div><h2>ข้อ Bonus (+10 คะแนน — ทำถ้ามีเวลาเหลือ)</h2></div>
+  <div class="panel success">
+    <p style="margin-bottom:.6rem;"><strong>ทำข้อบังคับให้เสร็จก่อน</strong> แล้วค่อยแตะ bonus — ทำ bonus แต่งานหลักไม่เสร็จ = เสียคะแนนมากกว่าได้</p>
+    <table>
+      <tr><th>ข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
+      <tr><td>B1</td><td>เชื่อม <strong>Supabase</strong> — ย้าย array เมนูไปเก็บใน database แล้วดึงมาแสดง</td><td class="sc">+10</td></tr>
+      <tr><td>B2</td><td>เพิ่ม section <strong>"เมนูร้อน"</strong> แยกออกมา โดยใช้ <code>.filter()</code> กรองเฉพาะ <code>tag === "Hot"</code> แล้ว <code>.map()</code> ต่อ</td><td class="sc">+5</td></tr>
+      <tr><td>B3</td><td>ใส่ <strong>hover effect / animation</strong> ที่การ์ด (<code>hover:scale-105 transition</code>)</td><td class="sc">+3</td></tr>
+    </table>
+    <p style="font-size:.85rem;color:var(--ink-soft);margin-top:.5rem;">* bonus รวมกันได้สูงสุด +10 คะแนน (คะแนนเต็มไม่เกิน 110)</p>
+  </div>
+</section>
+
+<!-- 5. GRADING -->
+<section id="grade">
+  <div class="sec-head"><div class="sec-num">5</div><h2>เกณฑ์การให้คะแนน</h2></div>
+  <div class="panel">
+    <table>
+      <tr><th>หัวข้อ</th><th>รายละเอียด</th><th>คะแนน</th></tr>
+      <tr><td>รันได้</td><td>โปรเจกต์รันได้ ไม่มี error ค้างจอ</td><td class="sc">10</td></tr>
+      <tr><td>Components</td><td>แยกไฟล์ครบ 5 · page.js สะอาด</td><td class="sc">15</td></tr>
+      <tr><td>Props</td><td>MenuCard รับ props ถูกต้อง ใช้งานได้จริง</td><td class="sc">15</td></tr>
+      <tr><td>Array.map</td><td>map ถูก · มี key · Feature ก็ใช้ map</td><td class="sc">15</td></tr>
+      <tr><td>Design</td><td>หลัก 5 ข้อ (hierarchy/spacing/color/consistency)</td><td class="sc">20</td></tr>
+      <tr><td>Responsive</td><td>มือถือไม่พัง · Menu เรียง 1 คอลัมน์บนจอเล็ก</td><td class="sc">15</td></tr>
+      <tr><td>Git + Deploy</td><td>GitHub 3 commits + Vercel URL เปิดได้</td><td class="sc">10</td></tr>
+      <tfoot><tr><td colspan="2">รวม</td><td class="sc">100</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- 6. RULES -->
+<section id="rules">
+  <div class="sec-head"><div class="sec-num">6</div><h2>กติกาการใช้เครื่องมือ</h2></div>
+  <div class="do-dont">
+    <div class="col do">
+      <h4>✓ ใช้ได้</h4>
+      <ul>
+        <li>เอกสาร Tailwind / Next.js / MDN</li>
+        <li>สไลด์ + teaching guide ที่เรียนมา</li>
+        <li>โค้ดเก่าของตัวเอง (Day 4-6)</li>
+        <li>21st.dev / component สำเร็จ (ถ้าอธิบายได้)</li>
+        <li>ถาม AI ให้<em>อธิบาย</em>โค้ด</li>
+        <li>ถาม AI แก้ error</li>
+      </ul>
+    </div>
+    <div class="col dont">
+      <h4>✗ ห้าม</h4>
+      <ul>
+        <li>ให้ AI generate ทั้งหน้าแล้ว copy ทั้งดุ้น</li>
+        <li>คัดลอกงานเพื่อน</li>
+        <li>ใช้ template สำเร็จรูปทั้งเว็บ</li>
+        <li>ส่งงานเก่า (Portfolio) มาแทน</li>
+        <li>คุยกัน/ส่งไฟล์กันระหว่างสอบ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SUBMIT -->
+<section id="submit">
+  <div class="sec-head"><div class="sec-num">7</div><h2>วิธีส่งงาน (ภายใน 17:00)</h2></div>
+  <div class="panel accent">
+    <p>ส่งใน <strong>Google Classroom</strong> 3 อย่าง:</p>
+    <ol style="margin-top:.5rem;">
+      <li><strong>GitHub URL</strong> — เช่น <code>github.com/yourname/cafe-landing</code> (ต้อง public)</li>
+      <li><strong>Vercel URL</strong> — เช่น <code>cafe-landing-xxx.vercel.app</code> (ต้องเปิดได้)</li>
+      <li><strong>Screenshot</strong> หน้าเว็บ 1 รูป (desktop) + 1 รูป (มือถือ)</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <div class="label">✅ Checklist ก่อนส่ง</div>
+    <ul class="req">
+      <li>เปิด Vercel URL แล้วเว็บขึ้นจริง (ไม่ใช่หน้า error)</li>
+      <li>เปิดบนมือถือแล้วไม่พัง</li>
+      <li>GitHub repo เป็น <strong>public</strong> (ไม่งั้นอาจารย์เปิดไม่ได้)</li>
+      <li>มี commit อย่างน้อย 3 ครั้ง</li>
+      <li>Console ไม่มี error สีแดง (กด F12 เช็ก)</li>
+    </ul>
+  </div>
+</section>
+
+<footer>ข้อสอบปฏิบัติ · 13:00–17:00 · โชคดีครับ ☕</footer>
+</div>
+<script>
+function tt(){const e=document.documentElement,c=e.getAttribute('data-theme'),n=c==='dark'?'light':'dark';e.setAttribute('data-theme',n);document.querySelector('.toggle').textContent=n==='dark'?'☀️':'🌙';}
+</script>
+</body>
+</html>
