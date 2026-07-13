@@ -1,0 +1,269 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลตรวจข้อสอบ · Cafe Landing Page</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1c1a17;--mut:#6b6560;--line:#e6e2db;
+--hi:#3f9142;--mid:#c9930a;--lo:#c0392b;--accent:#7a4f2a;--chip:#efe9e1;}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--card:#211e17;--ink:#ece7dd;
+--mut:#9a938a;--line:#332e24;--hi:#5fb562;--mid:#e0b53e;--lo:#e06a5c;--accent:#c79a63;--chip:#2c2820;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif;
+line-height:1.5;padding:32px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 24px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.c .big{font-size:28px;font-weight:700}
+.c .lab{color:var(--mut);font-size:12px;margin-top:2px}
+h2{font-size:16px;margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.brow{display:grid;grid-template-columns:110px 1fr 130px;align-items:center;gap:12px;margin:7px 0}
+.blab{font-size:13px} .btrack{background:var(--chip);border-radius:6px;height:14px;overflow:hidden}
+.bfill{height:100%;border-radius:6px} .bfill.hi{background:var(--hi)} .bfill.mid{background:var(--mid)} .bfill.lo{background:var(--lo)}
+.bval{font-size:12px;color:var(--mut);text-align:right} .pct{font-weight:700;color:var(--ink)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
+th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--chip);font-weight:600;position:sticky;top:0;font-size:12px}
+td.nm{text-align:left;min-width:180px} .fb{color:var(--mut);font-size:11px;margin-top:3px;line-height:1.35}
+.rank{color:var(--mut);font-variant-numeric:tabular-nums}
+.sc{font-weight:600;font-variant-numeric:tabular-nums} .sc.hi{color:var(--hi)} .sc.mid{color:var(--mid)} .sc.lo{color:var(--lo)} .sc.na{color:var(--mut)}
+.tot{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.bonus{color:var(--mut);font-size:11px;letter-spacing:1px}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:5px;margin:1px;white-space:nowrap}
+.b-copy{background:rgba(192,57,43,.15);color:var(--lo)} .b-commit{background:rgba(201,147,10,.18);color:var(--mid)}
+.b-typescript{background:rgba(122,79,42,.18);color:var(--accent)} .b-ตรวจ{background:var(--chip);color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.cols{grid-template-columns:1fr} .brow{grid-template-columns:90px 1fr 96px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h3{margin:0 0 8px;font-size:14px} .box ul{margin:0;padding-left:18px;font-size:13px} .box li{margin:4px 0}
+.box .n{color:var(--mut);font-size:11px}
+.note{background:var(--chip);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.note b{color:var(--ink)}
+.ol{font-size:13px;padding-left:20px} .ol li{margin:6px 0}
+footer{color:var(--mut);font-size:11px;margin-top:28px;text-align:center}
+</style></head><body><div class="wrap">
+<h1>ผลตรวจข้อสอบปฏิบัติ · Cafe Landing Page</h1>
+<p class="sub">Next.js App Router + Tailwind · สอบ 12/07/2026 13:00-17:00 · ตรวจ 20 คน + 1 ตรวจมือ (row 11) · ข้อ 1 รันได้(10) ยังไม่รวม เปิด Vercel เช็คเอง</p>
+
+<div class="cards">
+  <div class="c"><div class="big">21</div><div class="lab">นักศึกษาทั้งหมด</div></div>
+  <div class="c"><div class="big">96</div><div class="lab">คะแนนสูงสุด (จาก 90)</div></div>
+  <div class="c"><div class="big">81</div><div class="lab">เฉลี่ย (จาก 90)</div></div>
+  <div class="c"><div class="big" style="color:var(--lo)">16</div><div class="lab">ธง copy-AI</div></div>
+  <div class="c"><div class="big" style="color:var(--hi)">4</div><div class="lab">สะอาด (ไม่มี untaught)</div></div>
+</div>
+
+<h2>ค่าเฉลี่ยรายเกณฑ์</h2>
+<div class="brow">
+      <div class="blab">Components</div>
+      <div class="btrack"><div class="bfill hi" style="width:87%"></div></div>
+      <div class="bval">13.1/15 <span class="pct">87%</span></div>
+    </div><div class="brow">
+      <div class="blab">Props</div>
+      <div class="btrack"><div class="bfill mid" style="width:79%"></div></div>
+      <div class="bval">11.9/15 <span class="pct">79%</span></div>
+    </div><div class="brow">
+      <div class="blab">Map</div>
+      <div class="btrack"><div class="bfill hi" style="width:94%"></div></div>
+      <div class="bval">14.1/15 <span class="pct">94%</span></div>
+    </div><div class="brow">
+      <div class="blab">Design</div>
+      <div class="btrack"><div class="bfill hi" style="width:92%"></div></div>
+      <div class="bval">13.8/15 <span class="pct">92%</span></div>
+    </div><div class="brow">
+      <div class="blab">Responsive</div>
+      <div class="btrack"><div class="bfill hi" style="width:93%"></div></div>
+      <div class="bval">9.3/10 <span class="pct">93%</span></div>
+    </div><div class="brow">
+      <div class="blab">ส่งทันรอบ</div>
+      <div class="btrack"><div class="bfill lo" style="width:51%"></div></div>
+      <div class="bval">10.2/20 <span class="pct">51%</span></div>
+    </div>
+<div class="note"><b>ข้อพลาดเยอะสุด: ส่งทันรอบ (51%)</b> — เกือบทุกคน commit ไม่ครบ 4 รอบ (ขาดรอบ 2 และ 4 บ่อยสุด) แนะนำย้ำ commit ทุก checkpoint ในการสอนรอบหน้า</div>
+
+<h2>ตารางคะแนน (เรียงคะแนนรวมมากไปน้อย)</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>#</th><th>ชื่อ · feedback</th><th>Comp<br>15</th><th>Props<br>15</th><th>Map<br>15</th><th>Design<br>15</th><th>Resp<br>10</th><th>รอบ<br>20</th><th>Bonus<br>1·2·3</th><th>รวม<br>90</th><th>ธง</th></tr></thead>
+<tbody><tr>
+      <td class="rank">1</td>
+      <td class="nm">เศรษฐกิจ ระงับโรค<div class="fb">แยกไฟล์ component ครบ 6 ไฟล์ (Navbar, Hero, Menu, MenuCard, Feature, Footer) page.js สั้นสะอาดแค่ 16 บรรทัด ใช้ map+key อิง id จริงไม่ใช่ index ล้วน และเชื่อม Supabase จริงผ่าน app/api/menus/route.js พร้อม .filter()/hover ใช้งานได้จริงทุกจุด / Navbar.js ยังไม่มี breakpoint รองรับมือถือเลยแม้แต่จุดเดียว (เมนูลิงก์อาจล้นจอเล็ก) และโค้ดใน Menu.js/admin ซับซ้อนเกินเนื้อหาที่เรียนมาก (useState หลายตัว, useEffect, ระบบตะกร้า/checkout) ควรทำความเข้าใจโค้ดของตัวเองให้ลึกก่อนนำมาใช้</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">9</td><td class="sc mid">10</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">96</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">2</td>
+      <td class="nm">เฟรชซอล สุดไพรรักษ์<div class="fb">แยก component ครบ 7 ไฟล์ (Navbar/Hero/Menu/MenuCard/Feature/Footer/CartModal) page.js เหลือแค่ 18 บรรทัดประกอบ component ล้วน MenuCard ใช้ props ครบ 4 ตัวจริงใน JSX ดีไซน์ธีมกาแฟสี amber สม่ำเสมอทั้งเว็บ ต่อ Supabase จริงทั้งดึงเมนูและบันทึกออเดอร์ มี responsive breakpoint ครบทุกส่วน / ใน Menu.js key ยัง fallback เป็น index (item.id || index) ควรใช้ค่า unique อื่นแทนถ้า id ไม่มี และใน CartModal.js ใช้ item.name เป็น key ซึ่งเสี่ยงชนกันถ้าชื่อซ้ำ ควรใช้ id แทน</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">13</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">95</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">3</td>
+      <td class="nm">อัคระภัค นนทการ<div class="fb">แยก component ครบ 6 ไฟล์ (Navbar/Hero/Features/Menu/MenuCard/Footer), MenuCard รับ props 7 ตัว (name,price,desc,image,badge,isAdmin,onEdit) ใช้จริงครบทุกตัวใน JSX, map ใช้ key={item.id}/key={link.name} ไม่ใช้ index เลยสักที่, ดีไซน์มี hierarchy ชัดเจนและ palette สีเดียวกันทุก section (primary-dark/primary-gray/accent-orange), responsive ครบ breakpoint sm/md/lg ทุก grid / ที่ต้องปรับ: app/page.js ยาว 122 บรรทัดเพราะยัด fetch-menu logic + FALLBACK_MENU data array ไว้ในหน้าเดียวแทนที่จะแยกออกเป็น hook หรือไฟล์ data แยก ทำให้หน้า Home ไม่ใช่แค่ประกอบ component อย่างเดียว.</div></td>
+      <td class="sc mid">11</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">93</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">4</td>
+      <td class="nm">อนุภัทร นันทรุจิ<div class="fb">แยก component ชัดเจน 6 ไฟล์ MenuCard รับ-ใช้ props ครบ 7 ตัว เชื่อม Supabase ดึงข้อมูลจริงพร้อม filter ตาม tag และ responsive ครบทุก breakpoint ดีไซน์เป็นระบบสวยงาม / ส่งงานทันแค่รอบเดียว (รอบ 4) ควร commit ให้ทันแต่ละรอบตามกำหนดเวลา และแก้ Feature.js ที่ field title หายไปทำให้หัวข้อ feature ว่างเปล่า</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc lo">5</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">92</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span><span class="badge b-commit">commit</span></td>
+    </tr><tr>
+      <td class="rank">5</td>
+      <td class="nm">ธีรพัฒน์ โล่หิรัญ<div class="fb">แยก component ครบ 5 ไฟล์ (Navbar, Hero, Menu, MenuCard, Footer) เชื่อม Supabase จริงทั้งฝั่ง server (todos) และ client (menu/orders) พร้อม filter และ hover effect ทำงานได้จริง ดีไซน์ธีมกาแฟใช้สี/สเปซซิ่งสม่ำเสมอทุก section และ responsive ครบ (grid + mobile menu) / page.tsx ยาว 37 บรรทัดเกิน 25 บรรทัด ควรแยก logic Supabase todos ออกเป็น component ต่างหาก และคอมมิตขาดในรอบ 2 กับรอบ 4 ควรคอมมิตให้ครบทุกรอบเพื่อคะแนนส่งงานเต็ม.</div></td>
+      <td class="sc mid">11</td><td class="sc hi">14</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">92</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span><span class="badge b-typescript">TypeScript</span></td>
+    </tr><tr>
+      <td class="rank">6</td>
+      <td class="nm">ธนัช นิสาร<div class="fb">แยก component ครบ 10 ไฟล์ ใช้ props ใน MenuCard ครบทุกตัว ทำ filter หมวดหมู่เมนูได้จริง ดีไซน์มี palette และ hierarchy ชัดเจนทั้งเว็บ / page.js ยาวไป 236 บรรทัดเพราะยัด state และ handler ไว้ทั้งหมด ควรแยก logic ออกไปไฟล์อื่นเพื่อให้ page.js สั้นและอ่านง่ายขึ้น</div></td>
+      <td class="sc hi">12</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">15</td>
+      <td class="bonus">· 5 3</td>
+      <td class="tot">89</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">7</td>
+      <td class="nm">สุรชัย สุวรรณจิต<div class="fb">แยก component ครบ 6 ไฟล์ (Navbar/Hero/Features/Menu/MenuCard/Footer) page.js สั้นสะอาดแค่ 18 บรรทัด ใช้ props ครบใน MenuCard และ map+key ด้วย id/ค่าคงที่ไม่ใช้ index ทุกจุด ดีไซน์เป็นระบบมี CSS variable ธีมทอง-มอคค่าและ responsive ครบ 3 breakpoint / รอบ 1 และรอบ 4 ไม่ส่งงานตามเวลา ควรวางแผนบริหารเวลาให้ครบทุกรอบ และฝึกเขียนเองให้มากขึ้นแทนการพึ่งพา AI ช่วยเขียนโค้ดทั้งหมด</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· 5 3</td>
+      <td class="tot">87</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">8</td>
+      <td class="nm">noppharut khamsakorn<div class="fb">จุดเด่น: แยก component ครบ 5 ไฟล์ page.js สั้นสะอาดแค่ 15 บรรทัด ใช้ props ครบทุกตัว map+key ใช้ id ถูกต้อง สี palette เป็นระบบทั้งไซต์ responsive ชัดเจนทุกจุด / สิ่งที่ต้องปรับ: ลองใช้ Tailwind class แทน inline style บางส่วนเพื่อความสม่ำเสมอ และรอบ 3 (Features+Footer+แก้) ไม่มี commit เลย ควรทยอยส่งงานให้ครบทุกรอบ</div></td>
+      <td class="sc hi">14</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">15</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">86</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">9</td>
+      <td class="nm">ธนภัทร แซ่ลิ่ว<div class="fb">แยก component ครบ 9 ไฟล์จริง (Navbar/Hero/Features/Menu/MenuCard/About/Gallery/Reviews/Footer) ธีมม่วง-ทองสม่ำเสมอ เชื่อม Supabase จริงพร้อม filter หมวดหมู่ทำงานได้ / ต้องปรับ: ลบไฟล์ซ้ำที่ไม่ได้ใช้ (page.tsx, Menu.tsx เป็น dead code), MenuCard รับ prop id มาแต่ไม่ใช้เลย, ส่วน Reviews ใช้โทนขาว-อ่อนต่างจาก section อื่นทำให้ดีไซน์ไม่เป็นชุดเดียวกันทั้งหมด</div></td>
+      <td class="sc hi">12</td><td class="sc mid">11</td><td class="sc hi">14</td><td class="sc mid">11</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">10 5 3</td>
+      <td class="tot">86</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span><span class="badge b-typescript">TypeScript</span></td>
+    </tr><tr>
+      <td class="rank">10</td>
+      <td class="nm">อดิเทพ สุนทรเอกจิต<div class="fb">แยก component ครบ 6 ไฟล์ (Navbar, Hero, Feature, Menu, MenuCard, Footer), MenuCard ใช้ props 5 ตัวครบใน JSX, map+key ใช้ item.id ถูกต้องทั้ง Menu.js และ Feature.js, ดีไซน์มี color palette ธีมธรรมชาติสอดคล้องกันทุก section และ responsive ครบ breakpoint sm/md/lg พร้อม mobile 1 คอลัมน์ / page.js ยาว 27 บรรทัดเกินเกณฑ์ 25 บรรทัดเล็กน้อย ควรย่อคอมเมนต์หรือแยกให้กระชับกว่านี้ และส่งงานไม่ครบ 4 รอบ (รอบ 3-4 ไม่มี commit เลย) ควรวางแผนเวลาส่งงานให้ตรงรอบ</div></td>
+      <td class="sc mid">11</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· 5 3</td>
+      <td class="tot">83</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">11</td>
+      <td class="nm">ณัฐพล ม้ากาบแก้ว<div class="fb">Props ใช้ครบ 4 ตัวใน MenuCard, map ทุกจุด key เป็น id/ค่าจริงไม่ใช่ index, สไตล์สีและ spacing สม่ำเสมอทุกหน้า มี filter หมวดหมู่และ hover effect ใช้งานได้จริง / ควรนำ Features.js, Footer.js, Menu.js ที่สร้างไว้แล้วมาใช้จริงในหน้าอื่น แทนการ copy JSX เดิมซ้ำในทุกหน้า (about/contact/menu)</div></td>
+      <td class="sc hi">13</td><td class="sc hi">14</td><td class="sc hi">15</td><td class="sc hi">13</td><td class="sc hi">9</td><td class="sc mid">10</td>
+      <td class="bonus">· 5 3</td>
+      <td class="tot">82</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">12</td>
+      <td class="nm">วิมลรัตน์ เฉยชิด<div class="fb">แยก component ครบ 5 ไฟล์ (Navbar, Hero, Menu, MenuCard, Footer) page.js สะอาดมากแค่ 16 บรรทัด MenuCard รับและใช้ props ครบ 5 ตัว ดีไซน์โทนน้ำตาล-ครีมเป็นระบบทั้งเว็บ มี modal แสดงรายละเอียดเมนูที่ประณีตเกินระดับพื้นฐาน / ควรส่งงานให้ครบทุกรอบ (รอบ 2 และ 4 ไม่มี commit ทำให้ข้อ 7 เสียคะแนน) และใช้ item.id เป็น key ให้สม่ำเสมอทุก map (Hero.js ยังมี map ที่ใช้ key={index} อยู่)</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">82</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">13</td>
+      <td class="nm">ชยุตรา บัวปั้น<div class="fb">แยก component ครบ 6 ไฟล์ page.js สะอาดมาก (17 บรรทัด), MenuCard ใช้ props ครบทุกตัว, ดีไซน์เป็นระบบสี/spacing สวยงามสอดคล้องกันทุก section / ควรใช้ key={id} ให้สม่ำเสมอทุก map (Features.js ยังใช้ index อยู่), ส่งงานไม่ทันหลายรอบ (round_score 10/20) ควรบริหารเวลาให้ดีขึ้น</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">81</td>
+      <td class="fl"></td>
+    </tr><tr>
+      <td class="rank">14</td>
+      <td class="nm">รณพีร์ ปั้นตระกูล<div class="fb">แยก component ครบ 6 ไฟล์ (Navbar/Hero/Menu/MenuCard/Features/Footer) page.js สั้นสะอาดแค่ 16 บรรทัด ใช้ props ครบ 4 ตัวใน MenuCard (name/price/desc/tag) map+key ใช้ id จริงทุกจุด ดีไซน์มีระบบสี/ฟอนต์/spacing สม่ำเสมอ และ responsive ครบ 3 breakpoint / รอบ 2 กับรอบ 4 ไม่มี commit ควรส่งให้ตรงตามแผนแต่ละรอบ และลองใช้ Tailwind hover: แทน onMouseEnter/onMouseLeave inline จะตรงกับสิ่งที่เรียนมามากกว่า</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· · ·</td>
+      <td class="tot">80</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">15</td>
+      <td class="nm">เอนก เหรียญปรีชา<div class="fb">ดีไซน์ธีมคาเฟ่สอดคล้องกันทั้งเว็บ ใช้สี/ฟอนต์เป็นระบบ เชื่อม Supabase ดึงเมนูจริงและ map ด้วย key={item.id} ถูกต้อง / ยังไม่มีคอมโพเนนต์ลูกแบบ MenuCard ที่รับ props เลยแม้แต่ไฟล์เดียว (Menu.js render การ์ดในลูปเดียวกันหมด) ลองแยกออกมาแล้วส่งข้อมูลผ่าน props จริง ๆ เพื่อฝึกตามโจทย์</div></td>
+      <td class="sc hi">15</td><td class="sc lo">0</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">10 · 3</td>
+      <td class="tot">77</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">16</td>
+      <td class="nm">ฑลดล แสงจันทร์<div class="fb">แยก component ครบ 6 ไฟล์ MenuCard รับ 5 props ใช้ครบทุกตัว ใช้ map+key=id ถูกต้อง ดีไซน์เป็นระบบสีน้ำตาล-ครีมสวยงามและ responsive ครบ 3 breakpoint / ส่งงานตรงเวลาแค่รอบ 3 รอบอื่นไม่มี commit เลย ควรวางแผนแบ่งเวลาทำแต่ละรอบให้ครบ</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc lo">5</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">77</td>
+      <td class="fl"></td>
+    </tr><tr>
+      <td class="rank">17</td>
+      <td class="nm">รัฐภูมิ กันภัย<div class="fb">แยก component ครบ 6 ไฟล์ page.js สั้นสะอาดแค่ 17 บรรทัด MenuCard รับ-ใช้ props ครบ 4 ตัว ทุก .map() ใช้ id/key จริงไม่ใช่ index และดีไซน์จัด palette ทอง-น้ำตาล-ครีมสม่ำเสมอสวยงามทุก section / ไม่มี responsive breakpoint เลยทั้งโปรเจกต์ (ไม่มี md:/lg: หรือ @media) ทำให้ Navbar ไม่มีเมนูมือถือและอาจล้นจอ ควรเพิ่ม Tailwind responsive classes ให้ mobile ใช้งานได้จริง</div></td>
+      <td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">15</td><td class="sc hi">14</td><td class="sc lo">0</td><td class="sc mid">10</td>
+      <td class="bonus">· 5 ·</td>
+      <td class="tot">74</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">18</td>
+      <td class="nm">สิรภพ คล้ายสุบรรณ<div class="fb">แยก component ครบ 5 ไฟล์ page.js สั้นสะอาดแค่ 21 บรรทัด ดีไซน์ธีมกาแฟสีเดียวกันทั้งเว็บ มี hierarchy และ responsive ครบทุก breakpoint / ยังไม่มี MenuCard component แยกรับ props เลย ควรลองแตกการ์ดเมนูออกมาเป็น component แล้วส่ง props เข้าไปแทนการ inline ทั้งหมดใน Menu.js และปรับ key ใน Navbar.js จาก index เป็น item.name หรือ id</div></td>
+      <td class="sc hi">14</td><td class="sc lo">2</td><td class="sc hi">14</td><td class="sc hi">14</td><td class="sc hi">10</td><td class="sc mid">10</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">67</td>
+      <td class="fl"><span class="badge b-copy">copy-AI</span></td>
+    </tr><tr>
+      <td class="rank">19</td>
+      <td class="nm">Nonneche<div class="fb">แยกคอมโพเนนต์ครบ 5 ไฟล์ page.js สั้นสะอาดแค่ 18 บรรทัด ใช้ map+key เป็นชื่อจริงไม่ใช่ index ทุกจุด โทนสี amber/stone และ layout เป็นระบบเดียวกันทั้งเว็บ responsive มี breakpoint ครบ / ยังไม่มีการแยก component ย่อยแบบ MenuCard ที่รับ props จริง ข้อมูลกับ JSX ถูกเขียนรวมอยู่ในไฟล์ section เดียวกันหมด ลองแยก card ออกมาเป็น component แล้วส่ง props เข้าไปจะสมบูรณ์กว่านี้.</div></td>
+      <td class="sc hi">14</td><td class="sc lo">2</td><td class="sc hi">15</td><td class="sc hi">13</td><td class="sc hi">9</td><td class="sc mid">10</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">66</td>
+      <td class="fl"></td>
+    </tr><tr>
+      <td class="rank">20</td>
+      <td class="nm">หัสสโชติ พลับนิ่ม<div class="fb">ดีไซน์สวยมาก จัด hierarchy และ spacing เป็นระบบ ใช้ color palette เดียวกันสม่ำเสมอทุก section responsive ครบทุก breakpoint / ยังไม่แยก component เลยแม้แต่ไฟล์เดียว ทุกอย่างอยู่ใน page.js เดียว เมนูและจุดเด่น copy-paste ซ้ำแทนการใช้ array + map ทำให้ข้อ Component/Props/Map แทบไม่ได้คะแนน รอบหน้าควรฝึกแยก MenuCard component รับ props แล้ว map จาก array</div></td>
+      <td class="sc lo">0</td><td class="sc lo">0</td><td class="sc lo">2</td><td class="sc hi">13</td><td class="sc hi">9</td><td class="sc mid">15</td>
+      <td class="bonus">· · 3</td>
+      <td class="tot">42</td>
+      <td class="fl"></td>
+    </tr><tr>
+      <td class="rank">21</td>
+      <td class="nm">ศิริลักษณ์ มณีทัพ<div class="fb">ตรวจไม่ได้ (ไม่มี repo) / ขอไฟล์หรือ GitHub URL ใหม่</div></td>
+      <td class="sc na">—</td><td class="sc na">—</td><td class="sc na">—</td><td class="sc na">—</td><td class="sc na">—</td><td class="sc na">—</td>
+      <td class="bonus">— — —</td>
+      <td class="tot">—</td>
+      <td class="fl"><span class="badge b-ตรวจมือ">ตรวจมือ</span></td>
+    </tr></tbody>
+</table></div>
+
+<h2>ธงแดง — ต้องตรวจมือก่อนล็อกคะแนน</h2>
+<div class="cols">
+  <div class="box"><h3>copy-AI · ใช้ของยังไม่สอน (16 คน)</h3>
+    <p class="n">useState/useEffect/onClick/"use client" — ไม่หักคะแนน แต่เป็นสัญญาณ</p>
+    <ul><li>row7 <b>ณัฐพล ม้ากาบแก้ว</b> <span class='n'>useState,onClick,&quot;use client&quot;</span></li><li>row8 <b>ธนัช นิสาร</b> <span class='n'>useState,onClick,&quot;use client&quot;</span></li><li>row9 <b>ธีรพัฒน์ โล่หิรัญ</b> <span class='n'>useState,useEffect,onClick,&quot;use client&quot;</span></li><li>row10 <b>รณพีร์ ปั้นตระกูล</b> <span class='n'>&quot;use client&quot;</span></li><li>row12 <b>อนุภัทร นันทรุจิ</b> <span class='n'>useState,useEffect,onClick,&#x27;use client&#x27;</span></li><li>row14 <b>ธนภัทร แซ่ลิ่ว</b> <span class='n'>useState,useEffect,onClick,&quot;use client&quot;</span></li><li>row15 <b>สุรชัย สุวรรณจิต</b> <span class='n'>useState,onClick,&quot;use client&quot;</span></li><li>row16 <b>รัฐภูมิ กันภัย</b> <span class='n'>useState,useEffect,&quot;use client&quot;</span></li><li>row17 <b>วิมลรัตน์ เฉยชิด</b> <span class='n'>useState,onClick,&quot;use client&quot;</span></li><li>row18 <b>สิรภพ คล้ายสุบรรณ</b> <span class='n'>useState,onClick,&quot;use client&quot;</span></li><li>row20 <b>อดิเทพ สุนทรเอกจิต</b> <span class='n'>useState,onClick,&#x27;use client&#x27;</span></li><li>row21 <b>อัคระภัค นนทการ</b> <span class='n'>useState,useEffect,onClick,&quot;use client&quot;</span></li><li>row22 <b>เฟรชซอล สุดไพรรักษ์</b> <span class='n'>useState,useEffect,onClick,&#x27;use client&#x27;</span></li><li>row23 <b>เศรษฐกิจ ระงับโรค</b> <span class='n'>useState,useEffect,onClick,&quot;use client&quot;</span></li><li>row24 <b>เอนก เหรียญปรีชา</b> <span class='n'>useState,useEffect,onClick,&#x27;use client&#x27;</span></li><li>row26 <b>noppharut khamsakorn</b> <span class='n'>&#x27;use client&#x27;</span></li></ul></div>
+  <div class="box"><h3>อื่นๆ</h3>
+    <ul>
+    <li><b>commit:</b> row12 อนุภัทร นันทรุจิ — 🚩 มี 1 commit ก่อน 13:00 (เตรียมโค้ดมาก่อน?)</li>
+    <li><b>TypeScript .tsx:</b> row14 ธนภัทร แซ่ลิ่ว</li><li><b>TypeScript .tsx:</b> row9 ธีรพัฒน์ โล่หิรัญ</li>
+    <li><b>ตรวจมือล้วน:</b> row11 ศิริลักษณ์ (zipfile + สงช้า)</li>
+    <li><b>สงช้า:</b> row19 หัสสโชติ</li>
+    </ul>
+    <h3 style="margin-top:14px">สะอาด ไม่มี untaught</h3>
+    <ul><li>row6 ชยุตรา บัวปั้น</li><li>row25 Nonneche</li><li>row13 ฑลดล แสงจันทร์</li><li>row19 หัสสโชติ พลับนิ่ม</li></ul>
+  </div>
+</div>
+
+<h2>spot-check ก่อนล็อกคะแนน (อย่าเชื่อ AI 100%)</h2>
+<ol class="ol">
+<li><b>คนสูงสุด</b> — เช็ค copy-AI: full Supabase+admin, useState เพียบ</li>
+<li><b>หัสสโชติ (ต่ำสุด 42)</b> — โค้ดรวมไฟล์เดียว 188 บรรทัด ไม่แยก component จริง (ไม่ใช่ AI ตัดสินผิด) + สงช้า</li>
+<li><b>ธงแดงทุกคน</b> — 16 คน copy-AI + อนุภัทร (commit ก่อนเวลา) + ศิริลักษณ์ (zip)</li>
+</ol>
+<div class="note">
+<b>2 เรื่องต้องรู้</b><br>
+1. Scanner glob <code>*.js*</code> ไม่จับ <code>.tsx</code> — ธนภัทร/ธีรพัฒน์ ใช้ TypeScript report เห็น component น้อยกว่าจริง แต่ sub-agent อ่านโค้ดจริงแก้ให้แล้ว<br>
+2. เกือบทุก repo มีไฟล์ AGENTS.md/CLAUDE.md ฝังข้อความสั่ง AI (prompt injection) — sub-agent จับได้ ไม่ทำตาม = หลักฐาน copy จาก AI scaffold เดียวกัน<br>
+3. รอบนี้ไม่มี GITHUB_TOKEN → ชั้น 3 pushed_at (กัน backdate ฝั่ง server) ตรวจไม่ได้ — ยืนยันคนสงสัยด้วยการ export token แล้วรัน check_submissions.py ซ้ำ
+</div>
+<footer>สร้างจาก _grades/*.json + report.json · draft ปรับได้ทุกช่อง · ข้อ 1 รันได้ เว้นว่างเปิด Vercel เช็คเอง</footer>
+</div></body></html>
